@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Битката при Ахелой, 917</title>
+<meta name="claude:search" content="Интерактивна симулация стъпка по стъпка на битката при Ахелой (20 август 917) между българите на цар Симеон и византийците на Лъв Фока. Анимирана тактическа карта с отрядите, обяснения за всяка фаза, раздели за армиите, облеклото и въоръжението, терена, изворите и спорните въпроси. Тъмна картографска визия, подобна на военноисторически атлас.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+SC:wght@500;700&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0f1620;--bg2:#16202d;--bg3:#1d2a3a;--ink:#ece6da;--mute:#a9b2bd;--line:#2e3d50;--gold:#e2b54f;--bul:#e0483a;--byz:#9b7ae6;--sea:#0d2c47;--land:#26331f;--hill:#3b4a2c;--river:#5a9bd0}
+:root[data-theme=light]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Alegreya SC",Georgia,serif;font-weight:700;line-height:1.08;margin:0}
+a{color:var(--gold)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+.scroll{overflow-x:auto}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:22px 0 10px;border-bottom:1px solid var(--line);background:var(--bg2)}
+header h1{font-size:clamp(32px,5vw,50px)}
+header h1 span{color:var(--gold)}
+header p{margin:6px 0 0;color:var(--mute);max-width:70ch}
+nav.scroll{display:flex;gap:6px;padding:12px 0 2px}
+nav a{flex:none;text-decoration:none;color:var(--ink);background:var(--bg3);border:1px solid var(--line);border-radius:99px;padding:8px 14px;font-size:15px;min-height:40px;display:inline-flex;align-items:center}
+nav a:hover{border-color:var(--gold)}
+</style>
+<header>
+ <div class="wrap">
+  <h1>Битката при Ахелой · <span>20 август 917</span></h1>
+  <p>Как цар Симеон I разгромява армията на Лъв Фока край Анхиало. Стъпка по стъпка, с карта, тактика, армии, облекло и въоръжение, и с честно отбелязване какво знаем от изворите и какво е реконструкция.</p>
+  <nav class="scroll" aria-label="Раздели">
+   <a href="#sim">Симулация</a><a href="#teren">Теренът</a><a href="#armii">Армиите</a><a href="#oblekla">Облекло и оръжие</a><a href="#taktika">Тактиката</a><a href="#izvori">Извори и спорове</a><a href="#posledici">Последствия</a>
+  </nav>
+ </div>
+</header>
+
+<style>
+#sim{padding:18px 0 26px}
+.simgrid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:980px){.simgrid{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}}
+.mapbox{background:var(--sea);border:1px solid var(--line);border-radius:10px;overflow:hidden;position:relative}
+#map{display:block;width:100%;height:auto;touch-action:manipulation}
+.bars{display:grid;grid-template-columns:auto minmax(0,1fr) 3.2em;gap:4px 10px;align-items:center;font-size:14px;padding:10px 12px;background:var(--bg2);border-top:1px solid var(--line)}
+.bar{height:10px;background:var(--bg3);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:6px;transition:width .9s ease}
+.bars small{grid-column:1/-1;color:var(--mute);font-size:13px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.ph-top{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.ph-n{font-family:"Alegreya SC",serif;color:var(--gold);font-size:15px}
+.ph-t{color:var(--mute);font-size:15px}
+.card h2{font-size:clamp(26px,3.2vw,34px)}
+.card p{margin:0}
+.box{border-left:3px solid var(--gold);padding:6px 0 6px 12px;background:linear-gradient(90deg,rgba(226,181,79,.08),transparent)}
+.box b{display:block;font-size:14px;color:var(--gold);font-weight:700}
+.box.t{border-color:var(--bul);background:linear-gradient(90deg,rgba(224,72,58,.08),transparent)}
+.box.t b{color:var(--bul)}
+.box.s{border-color:var(--byz);background:linear-gradient(90deg,rgba(155,122,230,.08),transparent);font-size:15px}
+.box.s b{color:var(--byz)}
+.ctrl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ctrl button{min-height:44px;min-width:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg3);cursor:pointer;font-size:16px}
+.ctrl button.main{background:var(--gold);color:#1a1405;border-color:var(--gold);font-weight:700}
+.ctrl input{flex:1 1 140px;accent-color:var(--gold);height:44px}
+.rail{display:flex;gap:6px;padding:4px 0 2px;scroll-snap-type:x mandatory}
+.rail button{flex:none;scroll-snap-align:start;border:1px solid var(--line);background:var(--bg3);border-radius:8px;padding:6px 10px;font-size:14px;cursor:pointer;min-height:44px;color:var(--mute)}
+.rail button[aria-current=true]{border-color:var(--gold);color:var(--ink);background:#2a2512}
+#info{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:16px}
+#info h3{font-size:22px;margin-bottom:4px}
+#info .tag{display:inline-block;font-size:13px;padding:2px 8px;border-radius:99px;margin-bottom:6px}
+#info dl{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 12px;margin:8px 0 0}
+#info dt{color:var(--mute);font-size:14px}
+#info dd{margin:0}
+.note{font-size:13px;color:var(--mute)}
+/* svg */
+.u{cursor:pointer}
+.u text{font:600 13px "Alegreya Sans",sans-serif;fill:#fff;paint-order:stroke;stroke:#0b0f14;stroke-width:3px}
+.u.sel rect.b{stroke:#fff;stroke-width:3}
+.lbl{font:italic 15px "Alegreya Sans",sans-serif;fill:#d7dccf;paint-order:stroke;stroke:#141b12;stroke-width:3px}
+.lbl.sea{fill:#7fb2d9;stroke:#0d2c47;font-size:17px;letter-spacing:.06em}
+.lbl.town{font-style:normal;font-weight:700;fill:#f2e6c4}
+.lbl.mod{font-size:12.5px;fill:#a9b7a0}
+@keyframes fly{from{stroke-dashoffset:60}to{stroke-dashoffset:0}}
+.arw{stroke-dasharray:6 54;animation:fly .7s linear infinite}
+@keyframes ring{from{r:6;opacity:.9}to{r:70;opacity:0}}
+.ring{animation:ring 2.2s ease-out infinite}
+@keyframes dash{to{stroke-dashoffset:-40}}
+.mv{stroke-dasharray:8 6;animation:dash 1.4s linear infinite}
+@media(max-width:600px){.u text{font-size:17px}.lbl{font-size:18px}.lbl.mod{font-size:15px}}
+</style>
+<section id="sim">
+ <div class="wrap">
+  <div class="simgrid">
+   <div>
+    <div class="mapbox">
+     <svg id="map" viewBox="0 0 1000 680" role="img" aria-label="Тактическа карта на бойното поле при Ахелой">
+      <defs>
+       <pattern id="marsh" width="10" height="8" patternUnits="userSpaceOnUse"><path d="M1 6h4M6 3h3" stroke="#6fa38a" stroke-width="1.2"/></pattern>
+       <pattern id="salt" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#2b5a6e"/><path d="M0 8L8 0" stroke="#3f7488" stroke-width="1"/></pattern>
+       <radialGradient id="hillg"><stop offset="0" stop-color="#55663b"/><stop offset="1" stop-color="#3b4a2c" stop-opacity="0"/></radialGradient>
+       <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker>
+      </defs>
+      <rect width="1000" height="680" fill="#26331f"/>
+      <!-- relief -->
+      <g fill="url(#hillg)">
+       <ellipse cx="170" cy="430" rx="150" ry="120"/><ellipse cx="120" cy="300" rx="120" ry="90"/><ellipse cx="230" cy="540" rx="130" ry="90"/>
+       <ellipse cx="560" cy="405" rx="260" ry="60"/><ellipse cx="420" cy="120" rx="200" ry="80"/><ellipse cx="80" cy="120" rx="140" ry="90"/>
+      </g>
+      <g fill="none" stroke="#5b6b42" stroke-width="1.2" opacity=".8">
+       <path d="M60 470C110 380 230 360 290 420S260 560 170 560 30 540 60 470Z"/>
+       <path d="M110 455C140 410 220 405 250 440S220 520 170 515 95 495 110 455Z"/>
+       <path d="M330 410C400 370 700 365 790 400" /><path d="M360 425C430 395 680 392 760 418"/>
+       <path d="M20 300C60 230 180 230 220 290S150 380 90 370 0 340 20 300Z"/>
+      </g>
+      <!-- road -->
+      <path d="M865 612C820 570 795 520 792 450S795 360 802 320 820 230 835 170 855 110 870 82" fill="none" stroke="#c9b27a" stroke-width="2" stroke-dasharray="7 6" opacity=".7"/>
+      <!-- sea -->
+      <path d="M872 0C866 30 858 52 848 66 840 76 852 86 846 100 838 140 842 200 846 250 850 300 852 320 864 334 856 352 848 380 842 420 836 470 828 520 838 556 850 578 872 584 905 596 935 604 940 626 918 646 880 650 862 664 858 680H1000V0Z" fill="#0d2c47"/>
+      <path d="M848 66C870 60 900 50 930 58 948 66 944 88 920 94 892 100 864 96 846 100" fill="#26331f" stroke="#8b7a52" stroke-width="1.5"/>
+      <!-- lagoon + marsh -->
+      <ellipse cx="808" cy="470" rx="22" ry="56" fill="url(#salt)" stroke="#3f7488"/>
+      <ellipse cx="822" cy="330" rx="48" ry="24" fill="url(#marsh)" opacity=".9"/>
+      <!-- river -->
+      <path d="M0 282C150 300 250 266 350 296S520 322 600 302 760 318 864 334" fill="none" stroke="#5a9bd0" stroke-width="7" stroke-linecap="round"/>
+      <path d="M140 160C200 200 230 240 255 282" fill="none" stroke="#5a9bd0" stroke-width="3"/>
+      <!-- fortresses -->
+      <g stroke="#f2e6c4" stroke-width="2" fill="#4a3f2a">
+       <rect x="884" y="596" width="30" height="20" rx="2"/><path d="M884 596v-6h6v6m6 0v-6h6v6m6 0v-6h6v6"/>
+       <rect x="890" y="62" width="28" height="20" rx="2"/><path d="M890 62v-6h6v6m5 0v-6h6v6m5 0v-6h6v6"/>
+      </g>
+      <!-- labels -->
+      <text class="lbl sea" x="900" y="250">Черно море</text>
+      <text class="lbl town" x="850" y="640" text-anchor="end">Анхиало</text>
+      <text class="lbl mod" x="850" y="656" text-anchor="end">дн. Поморие</text>
+      <text class="lbl town" x="900" y="118" text-anchor="middle">Месемврия</text>
+      <text class="lbl mod" x="900" y="134" text-anchor="middle">дн. Несебър</text>
+      <text class="lbl" x="120" y="272">р. Ахелой</text>
+      <text class="lbl" x="105" y="595">Айтоски възвишения</text>
+      <text class="lbl" x="150" y="345">вр. Биберна</text>
+      <text class="lbl mod" x="232" y="255">дн. Каблешково</text>
+      <text class="lbl mod" x="770" y="262" text-anchor="end">дн. гр. Ахелой</text>
+      <text class="lbl" x="560" y="470" text-anchor="middle">височините южно от реката</text>
+      <text class="lbl mod" x="745" y="500" text-anchor="end">солена лагуна</text>
+      <text class="lbl mod" x="825" y="372" text-anchor="middle">блато при устието</text>
+      <text class="lbl mod" x="812" y="205" text-anchor="end" transform="rotate(-78 812 205)">крайморски път</text>
+      <g transform="translate(40 40)"><path d="M0 22L8 0L16 22L8 16Z" fill="#f2e6c4"/><text class="lbl" x="8" y="40" text-anchor="middle" style="font-style:normal">С</text></g>
+      <text class="lbl mod" x="20" y="668">Схема, не в мащаб · от Анхиало до реката ≈ 8 км</text>
+      <g id="mv"></g>
+      <g id="fx"></g>
+      <g id="units"></g>
+      <g id="fx2"></g>
+     </svg>
+    </div>
+    <div class="bars" aria-label="Сплотеност на армиите">
+     <span style="color:var(--bul)">Българи</span><div class="bar"><i id="cb" style="background:var(--bul)"></i></div><span id="cbn"></span>
+     <span style="color:var(--byz)">Ромеи</span><div class="bar"><i id="cz" style="background:var(--byz)"></i></div><span id="czn"></span>
+     <small>Сплотеност на строя (ред, морал, управляемост). Илюстративна оценка за всяка фаза, не мярка от изворите.</small>
+    </div>
+   </div>
+   <div style="display:flex;flex-direction:column;gap:14px">
+    <article class="card" aria-live="polite">
+     <div class="ph-top"><span class="ph-n" id="pn"></span><span class="ph-t" id="pt"></span></div>
+     <h2 id="ph"></h2>
+     <p id="pp"></p>
+     <div class="box"><b>Защо</b><span id="pw"></span></div>
+     <div class="box t"><b>Тактическият урок</b><span id="pk"></span></div>
+     <div class="box s"><b>Извор и степен на сигурност</b><span id="ps"></span></div>
+     <div class="ctrl">
+      <button id="prev" aria-label="Предишна фаза">◀</button>
+      <button id="play" class="main">▶ Пусни</button>
+      <button id="next" aria-label="Следваща фаза">▶</button>
+      <input id="rng" type="range" min="0" max="11" value="0" aria-label="Фаза">
+     </div>
+     <div class="rail scroll" id="rail"></div>
+    </article>
+    <div id="info"><h3>Отрядите</h3><p style="margin:0">Докоснете който и да е отряд на картата, за да видите състав, командир, въоръжение и ролята му в боя. <span style="color:var(--bul)">Червено</span> са българите, <span style="color:var(--byz)">виолетово със златен кант</span> са ромеите. Наклонена черта означава конница, кръст пехота, дъга стрелци.</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+section.sec{padding:40px 0;border-top:1px solid var(--line)}
+section.sec:nth-of-type(even){background:var(--bg2)}
+.sec h2{font-size:clamp(30px,4vw,44px);margin-bottom:8px}
+.lead{color:var(--mute);max-width:72ch;margin:0 0 20px}
+.g2{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+.g3{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1080px){.g3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pane{background:var(--bg3);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.pane h3{font-size:24px;margin-bottom:8px}
+.pane ul{margin:0;padding-left:20px}
+.pane li{margin:4px 0}
+.k{color:var(--gold);font-weight:700}
+</style>
+<section class="sec" id="teren">
+ <div class="wrap">
+  <h2>Теренът реши половината битка</h2>
+  <p class="lead">Ахелой е малка река, около 40 км, която се влива в Черно море между днешните Поморие и Несебър. Мястото е тясна крайбрежна ивица, притисната между хълмовете на запад и морето на изток. Точно тук минава крайморският път, по който ромейската армия върви на север.</p>
+  <div class="g3" id="terrain"></div>
+ </div>
+</section>
+
+<style>
+.vs{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+@media(min-width:860px){.vs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.side{border-radius:10px;padding:18px;border:1px solid var(--line);background:var(--bg3)}
+.side.b{border-top:4px solid var(--bul)}.side.z{border-top:4px solid var(--byz)}
+.side h3{font-size:28px}
+.side .who{color:var(--mute);margin:2px 0 12px}
+.num{margin:10px 0 14px}
+.num .row{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:10px;align-items:center;font-size:15px;margin:6px 0}
+.num .tr{height:16px;background:#0f1620;border-radius:4px;position:relative}
+.num .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:4px}
+.num .tr span{position:absolute;left:6px;top:-2px;font-size:13px;font-weight:700;color:#fff;text-shadow:0 1px 2px #000}
+.side h4{font:700 17px "Alegreya Sans";margin:14px 0 4px;color:var(--gold)}
+.side p{margin:4px 0}
+.side ul{margin:4px 0;padding-left:20px}
+</style>
+<section class="sec" id="armii">
+ <div class="wrap">
+  <h2>Двете армии</h2>
+  <p class="lead">Числата са най-несигурната част от историята на битката. Средновековните автори често преувеличават, а съвременните историци дават много по-скромни оценки. Лентите по-долу показват двете крайности.</p>
+  <div class="vs">
+   <div class="side b">
+    <h3>Българите</h3>
+    <div class="who">Цар Симеон I (893–927), лично начело</div>
+    <div class="num">
+     <div class="row"><span>Съвременна оценка</span><div class="tr"><i style="width:24%;background:var(--bul)"></i><span>~15 000</span></div></div>
+     <div class="row"><span>Традиционна цифра</span><div class="tr"><i style="width:97%;background:#8f2a21"></i><span>~60 000</span></div></div>
+     <p class="note">Точната численост не е известна. Част от войската е отклонена: два отряда пазят северната граница от печенеги и маджари, а войските на Мармаис стоят на запад срещу сърбите.</p>
+    </div>
+    <h4>Командирът</h4>
+    <p>Симеон е учил в Константинопол и познава ромейската военна мисъл отвътре. Лиутпранд Кремонски го нарича „полугрък“. През 896 г. вече е разбил ромеите при Булгарофигон.</p>
+    <h4>Устройство</h4>
+    <ul>
+     <li>Владетелят е главнокомандващ. По традиция в полето той държи центъра, кавханът лявото крило, а ичиргу-боилът дясното.</li>
+     <li>Висшите военни звания (боили, багаини, багатури, таркани) са от болярската аристокрация. Чинът се познава по колана със златни или сребърни накладки.</li>
+     <li>Ядрото е тежката конница на прабългарската знат и нейните дружини. Пехотата е предимно славянска, по-леко въоръжена, събирана по области.</li>
+     <li>Преди бой командирите проверяват оръжието и конете. Сведенията от IX в. говорят за смъртно наказание при небрежност.</li>
+    </ul>
+    <h4>Силните страни</h4>
+    <p>Подвижност, конна стрелба, дисциплина в маневрите на отстъпление и засада, и един командир, който познава противника по-добре, отколкото противникът познава него.</p>
+   </div>
+   <div class="side z">
+    <h3>Ромеите (византийците)</h3>
+    <div class="who">Лъв Фока Стари, доместик на схолите</div>
+    <div class="num">
+     <div class="row"><span>Съвременна оценка</span><div class="tr"><i style="width:48%;background:var(--byz)"></i><span>~30 000</span></div></div>
+     <div class="row"><span>Традиционна цифра</span><div class="tr"><i style="width:100%;background:#5b4596"></i><span>62 000 (12 000 конни)</span></div></div>
+     <p class="note">Дори 30 000 е огромна полева армия за X век. Ромеите събират всичко, което могат, включително войски от Мала Азия след затишието на арабския фронт.</p>
+    </div>
+    <h4>Командването</h4>
+    <ul>
+     <li><span class="k">Лъв Фока</span>, главнокомандващ, от военния род Фока.</li>
+     <li><span class="k">Константин Липс</span> и <span class="k">Йоан Грапсон</span>, висши командири, загиват в боя.</li>
+     <li><span class="k">Роман Лакапин</span>, друнгарий на флота, трябва да превози печенегите през Дунав. Не го прави.</li>
+     <li><span class="k">Йоан Вогас</span> преговаря с печенегите и подкупва част от вождовете им.</li>
+    </ul>
+    <h4>Устройство</h4>
+    <ul>
+     <li><span class="k">Тагмите</span>: професионалните гвардейски полкове от столицата (схоли, екскувити, аритмос, иканати).</li>
+     <li><span class="k">Темите</span>: провинциалните войски на Тракия, Македония и малоазийските области.</li>
+     <li>Основната единица е бандонът (200–400 души). Бандоните се събират в друнги или мири, мирите в турми, турмите в тема под стратег.</li>
+     <li>Армията действа по писан устав: „Тактиката“ на император Лъв VI Мъдри (около 900 г.).</li>
+    </ul>
+    <h4>Силните страни</h4>
+    <p>Численост, броня, обучение, ред на две линии с резерв. Заплатата е раздадена предварително, а войниците се заклеват над мощите на Светия кръст да умрат един за друг.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+.fig{display:grid;grid-template-columns:140px minmax(0,1fr);gap:14px;align-items:start}
+.fig svg{width:140px;height:auto;background:#0f1620;border-radius:8px;border:1px solid var(--line)}
+.fig h3{font-size:22px;margin-bottom:2px}
+.fig .role{color:var(--mute);font-size:15px;margin-bottom:6px}
+.fig dl{margin:0;display:grid;gap:4px;font-size:15px}
+.fig dt{font-weight:700;color:var(--gold)}
+.fig dd{margin:0 0 4px}
+.fig.b h3{color:#ff8a7a}.fig.z h3{color:#c9b5ff}
+@media(max-width:420px){.fig{grid-template-columns:minmax(0,1fr)}.fig svg{width:150px}}
+</style>
+<section class="sec" id="oblekla">
+ <div class="wrap">
+  <h2>Облекло, броня и оръжие</h2>
+  <p class="lead">Реконструкции по археологически находки от България (саби, мечове, ламели, коланни накладки), по ромейските военни наръчници и по миниатюрите от Мадридския Скилица. Цветовете са правдоподобни, не документирани за конкретни отряди.</p>
+  <div class="g2" id="figs"></div>
+ </div>
+</section>
+
+<style>
+.plan{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.plan{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;position:relative;padding:0 0 12px 40px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:15px;background:var(--bul);color:#fff}
+.plan .z .steps li::before{background:var(--byz)}
+.quote{font-size:19px;font-style:italic;border-left:3px solid var(--gold);padding:4px 0 4px 14px;margin:18px 0;max-width:70ch}
+</style>
+<section class="sec" id="taktika">
+ <div class="wrap">
+  <h2>Два плана, един капан</h2>
+  <p class="lead">И двамата командири знаят какво прави другият. Ромейският устав предупреждава точно за онова, което се случва. Разликата е кой успява да задържи армията си под контрол, когато битката тръгне по неочакван път.</p>
+  <div class="plan">
+   <div class="pane b"><h3 style="color:#ff8a7a">Планът на Симеон</h3><ol class="steps">
+    <li><b>Избира полето.</b> Застава на височините около Анхиало и принуждава ромеите да се бият там, където той е решил, а не да навлязат свободно в Мизия.</li>
+    <li><b>Неутрализира съюзниците им.</b> С дипломация проваля коалицията с печенеги, маджари и сърби. Ромеите влизат в боя сами.</li>
+    <li><b>Силни крила, слаб център.</b> Центърът трябва да поддаде и да привлече ромеите навътре, докато крилата държат.</li>
+    <li><b>Скрит резерв.</b> Тежката конница стои зад хълмовете на запад, извън погледа на противника.</li>
+    <li><b>Удар в правилния момент.</b> Когато ромеите изразходват резервите си и разкъсат строя при преследването, резервът удря фланга и тила им.</li>
+    <li><b>Преследване в дълбочина.</b> Разбитата армия не бива да се прегрупира. Пътят на юг се отрязва, ромеите се притискат към реката и морето.</li>
+   </ol></div>
+   <div class="pane z"><h3 style="color:#c9b5ff">Планът на Лъв Фока</h3><ol class="steps">
+    <li><b>Клещи от две страни.</b> Армията идва от юг по крайбрежието, а флотът на Роман Лакапин трябва да прехвърли печенегите през Дунав в гръб на българите.</li>
+    <li><b>Среща в Добруджа.</b> След Анхиало армията трябва да влезе в Мизия и да се съедини с печенегите и флота.</li>
+    <li><b>Две линии и резерв.</b> Строй по „Тактиката“ на Лъв VI: първа и втора линия, конница по крилата, пехота в центъра, тагмите в резерв.</li>
+    <li><b>Обход на българското дясно крило.</b> Целта е да отреже Симеон от старопланинските проходи и да го притисне към морето.</li>
+    <li><b>Пробив в центъра.</b> Тежката конница удря слабата българска пехота.</li>
+    <li><b>Решаващ натиск.</b> Когато центърът поддава, Фока вкарва и втората линия. От този момент резервите му са изразходвани.</li>
+   </ol></div>
+  </div>
+  <p class="quote">Иронията: „Тактиката“ на Лъв VI, писана около 900 г., описва българите като подобни на „скитите“ от степта и предупреждава, че те се оттеглят престорено и обръщат срещу безредно преследващия. Ромейските войници при Ахелой правят точно това, срещу което ги предупреждава собственият им устав.</p>
+  <div class="g3" id="concepts"></div>
+ </div>
+</section>
+
+<section class="sec" id="izvori">
+ <div class="wrap">
+  <h2>Какво казват изворите и къде спорят</h2>
+  <p class="lead">Никой български извор не описва битката подробно. Почти всичко знаем от ромейски хронисти, които пишат за поражение на собствената си армия. Затова някои въпроси остават открити.</p>
+  <div class="g3" id="disp"></div>
+ </div>
+</section>
+
+<style>
+.tl{display:grid;gap:0;margin-top:8px}
+.tl .r{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.tl .y{font-family:"Alegreya SC",serif;color:var(--gold);font-size:20px}
+.tl b{display:block}
+footer{padding:26px 0 40px;border-top:1px solid var(--line);font-size:15px;color:var(--mute)}
+footer ul{padding-left:20px}
+</style>
+<section class="sec" id="posledici">
+ <div class="wrap">
+  <h2>След Ахелой Симеон е господар на Балканите</h2>
+  <p class="lead">Битката не завършва войната, но я обръща. Ромеите нямат друга полева армия, а България получава признание, каквото дотогава няма никоя държава в Европа освен Франкската империя.</p>
+  <div class="tl" id="tl"></div>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <b style="color:var(--ink)">Основни извори и литература</b>
+  <ul>
+   <li>Продължителят на Теофан, хрониката на Симеон Логотет, Йоан Скилица (ромейски хроники от X–XI в.)</li>
+   <li>Лъв Дякон, „История“, VII, 7 (превод на А.-М. Talbot и D. Sullivan, Dumbarton Oaks, 2005)</li>
+   <li>Писма на патриарх Николай Мистик; „Тактика“ на Лъв VI; Miracula Sancti Georgii (XI в.)</li>
+   <li>J. Haldon, Warfare, State and Society in the Byzantine World (1999); P. Stephenson, Byzantium's Balkan Frontier (2000); сборникът „Битката при Ахелой 917 г.“ (И. Йорданов, М. Лешка и др.)</li>
+   <li><a href="https://en.wikipedia.org/wiki/Battle_of_Achelous_(917)">Battle of Achelous (917), Wikipedia</a> · <a href="https://en.wikipedia.org/wiki/Medieval_Bulgarian_army">Medieval Bulgarian army</a> · <a href="https://otechestvo.bg/2018/08/20/bitkata-pri-reka-aheloy-vazhodat-na-simeonova-balgariya/">Битката при река Ахелой, Отечество</a></li>
+  </ul>
+  <p>Разположението на отрядите, часовете от деня и сплотеността са реконструкция по съвременните разкази. Изворите не дават карта на бойния ред.</p>
+ </div>
+</footer>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- units ---------- */
+const U=[
+ {id:'gA',s:'b',k:'a',n:'Конни стрелци',full:'Български конни стрелци (лек конен екран)',cmd:'Тархани и багатури',comp:'Леки конници от прабългарската знат и дружините им',arms:'Сложносъставен рефлексен лък, колчан, саба, аркан',role:'Обстрелват и дразнят противника, провокират го да атакува първи, после се прибират зад линията.'},
+ {id:'gRc',s:'b',k:'c',n:'Дясно крило',full:'Българско дясно крило: тежка конница',cmd:'Вероятно ичиргу-боилът (по традиция)',comp:'Тежковъоръжени конници в ламелни брони',arms:'Копие, саба или меч, боздуган, лък, кръгъл щит',role:'Силно крило. Държи посоката към проходите, която ромеите искат да обходят. По-късно подкрепя удара на Симеон.'},
+ {id:'gC',s:'b',k:'i',n:'Център',full:'Български център: пехота',cmd:'Областни управители (комити)',comp:'Предимно славянска пехота, по-леко въоръжена',arms:'Копие, брадва, лък, кръгъл дървен щит, рядко броня',role:'Нарочно най-слабата част. Трябва да поддаде под натиска и да привлече ромеите навътре.'},
+ {id:'gLc',s:'b',k:'c',n:'Ляво крило',full:'Българско ляво крило: конница',cmd:'Вероятно кавханът (по традиция)',comp:'Тежка и лека конница',arms:'Копие, саба, лък',role:'Държи крайбрежния фланг между височините и морето.'},
+ {id:'gR1',s:'b',k:'c',n:'Резерв на Симеон',full:'Резервът: тежката конница на цар Симеон',cmd:'Цар Симеон I лично',comp:'Най-добрата тежка конница на царството, вероятно с бронирани коне',arms:'Дълго копие, саба, боздуган, ламелна броня, конусовиден шлем с бармица',role:'Скрит зад хълмовете на запад. Решаващият удар във фланга и тила на ромейското ляво крило.'},
+ {id:'gR2',s:'b',k:'i',n:'Резерв пехота',full:'Резервна пехота',cmd:'Командири на Симеон',comp:'Пехота, задържана извън първия бой',arms:'Копия, брадви, лъкове',role:'Довършва обкръжението и напада ромеите, които се опитват да се съпротивляват на конницата.'},
+ {id:'bA',s:'z',k:'a',n:'Стрелци',full:'Ромейски стрелци (псили)',cmd:'Командири на бандони',comp:'Леко въоръжени стрелци от темите',arms:'Лък, колчан с 30–40 стрели, малък щит, брадвичка',role:'Застават пред строя за престрелката, после се прибират между линиите.'},
+ {id:'bLc',s:'z',k:'c',n:'Ляво крило',full:'Ромейско ляво крило: тагматна и тематна конница',cmd:'Висш командир на тагмите (имената не са сигурни)',comp:'Тежка конница',arms:'Клибанион (ламелна броня), шлем с бармица, контарион (копие), спатион (меч), лък',role:'Главният обход: трябва да заобиколи българското дясно крило и да отреже Симеон от проходите. Става жертва на удара от хълмовете.'},
+ {id:'bCi1',s:'z',k:'i',n:'Център, 1 линия',full:'Ромейски център, първа линия: скутати',cmd:'Стратези на темите',comp:'Тежка пехота от темите на Тракия, Македония и Мала Азия',arms:'Голям щит (скутарион), копие, спатион, подплатена дреха (кавадион), шлем',role:'Притиска българския център заедно с конницата.'},
+ {id:'bRc',s:'z',k:'c',n:'Дясно крило',full:'Ромейско дясно крило: конница',cmd:'Стратег на тема',comp:'Тематна конница',arms:'Ламелна или плетена броня, копие, меч, лък',role:'Настъпва по крайбрежната ивица към устието.'},
+ {id:'bL2',s:'z',k:'c',n:'2 линия ляво',full:'Втора линия, ляво: конница',cmd:'Турмарси',comp:'Конница на втората линия',arms:'Като първата линия, по-леко',role:'Поддръжка. Вкарана в боя, когато българският център поддава.'},
+ {id:'bCi2',s:'z',k:'i',n:'Център, 2 линия',full:'Втора линия: пехота',cmd:'Турмарси и друнгарии',comp:'Пехота на втората линия',arms:'Щит, копие, меч, лък',role:'Резервът на центъра. Вкарана в боя, губи гъвкавостта си.'},
+ {id:'bR2',s:'z',k:'c',n:'2 линия дясно',full:'Втора линия, дясно: конница',cmd:'Турмарси',comp:'Тематна конница',arms:'Копие, меч, лък',role:'Поддръжка на дясното крило.'},
+ {id:'bT',s:'z',k:'c',n:'Тагмите · Фока',full:'Тагмите и щабът на Лъв Фока',cmd:'Лъв Фока, доместик на схолите',comp:'Гвардейските полкове (схоли, екскувити, иканати) и свитата на главнокомандващия',arms:'Най-добрата броня и коне в армията, знамена и икони',role:'Общият резерв. Когато конят на Фока се появява без ездач, слухът за смъртта му тръгва оттук.'}
+];
+/* positions per phase: [x,y,state] state 0 ok,1 hidden,2 disorder,3 rout,4 gone */
+const P={
+ gA:[[470,428,0],[470,432,0],[560,442,0],[470,372,0],[470,330,0],[480,185,0],[490,150,0],[490,150,0],[490,150,0],[480,215,0],[700,200,0],[700,200,0]],
+ gRc:[[395,392,0],[395,392,0],[395,392,0],[400,395,0],[395,372,0],[420,226,0],[430,190,0],[430,190,0],[430,190,0],[420,255,0],[560,312,0],[560,312,0]],
+ gC:[[560,388,0],[560,392,0],[560,392,0],[560,397,0],[560,356,0],[560,214,0],[560,180,0],[560,180,0],[560,180,0],[560,240,0],[650,298,0],[650,298,0]],
+ gLc:[[728,384,0],[730,390,0],[730,390,0],[730,395,0],[735,366,0],[730,220,0],[730,176,0],[730,176,0],[730,176,0],[740,236,0],[740,250,0],[855,152,0]],
+ gR1:[[190,440,1],[190,440,1],[190,440,1],[190,440,1],[190,440,1],[190,440,1],[190,440,1],[190,440,1],[300,368,0],[410,332,0],[600,424,0],[600,424,0]],
+ gR2:[[245,480,1],[245,480,1],[245,480,1],[245,480,1],[245,480,1],[245,480,1],[245,480,1],[245,480,1],[330,432,0],[450,402,0],[520,462,0],[520,462,0]],
+ bA:[[650,540,0],[560,492,0],[560,466,0],[560,540,0],[560,520,0],[600,462,0],[640,402,2],[650,390,2],[650,390,2],[680,380,3],[770,402,3],[770,402,4]],
+ bLc:[[520,580,0],[360,526,0],[360,526,0],[340,446,0],[345,410,0],[370,372,0],[400,316,2],[390,300,2],[390,300,2],[470,310,3],[790,330,3],[790,330,4]],
+ bCi1:[[640,580,0],[560,526,0],[560,526,0],[560,452,0],[560,416,0],[560,370,0],[545,300,2],[530,290,2],[530,290,2],[560,288,2],[760,300,3],[760,300,4]],
+ bRc:[[760,580,0],[748,526,0],[748,526,0],[750,446,0],[745,410,0],[740,370,0],[760,296,2],[770,285,2],[770,285,2],[760,280,2],[820,212,3],[820,212,4]],
+ bL2:[[520,630,0],[400,582,0],[400,582,0],[400,560,0],[420,472,0],[430,420,0],[470,356,2],[460,346,2],[460,346,2],[520,350,3],[800,362,3],[800,362,4]],
+ bCi2:[[640,630,0],[560,582,0],[560,582,0],[560,560,0],[560,472,0],[560,420,0],[610,346,2],[620,336,2],[620,336,2],[620,330,2],[780,350,3],[780,350,4]],
+ bR2:[[760,630,0],[715,582,0],[715,582,0],[718,560,0],[700,472,0],[700,420,0],[690,350,2],[700,340,2],[700,340,2],[700,340,2],[805,385,3],[805,385,4]],
+ bT:[[400,612,0],[610,632,0],[610,632,0],[605,622,0],[600,560,0],[600,500,0],[610,452,0],[600,442,2],[600,442,2],[640,420,2],[835,160,3],[892,96,3]]
+};
+const COH=[[85,90],[85,92],[83,90],[75,88],[65,85],[55,80],[60,55],[70,40],[82,30],[88,15],[85,5],[80,3]];
+
+/* ---------- phases ---------- */
+const PH=[
+ {t:'6–19 август 917',h:'Походът и изборът на полето',
+  p:'Тагмите и темите се събират в равнината Диавасис, на около 50 км от Константинопол. Войниците получават заплатата предварително и се заклеват над мощите на Светия кръст да умрат един за друг. Армията тръгва на север по крайморския път, а флотът на Роман Лакапин плава към устието на Дунав, за да прехвърли печенегите. Там Лакапин се скарва с вождовете им и не ги превозва. Фока не знае това. Той разполага лагер край крепостта Анхиало и се готви да навлезе в Мизия. Симеон вече го чака на височините северно от града.',
+  w:'Симеон не позволява на ромеите да навлязат дълбоко в страната и да се съединят с печенегите. Като застава на пътя им при Анхиало, той налага мястото на битката: тясна ивица между хълмове и море, с река и блато в тила, където численото превъзходство на ромеите тежи по-малко.',
+  k:'Който избере полето, избира и половината от условията на боя.',
+  s:'Продължителят на Теофан и хрониката на Логотета (клетвата над Кръста, предплатената заплата), Скилица (Диавасис), Лъв Дякон (ролята на флота). Датите 6 и 18 август са от българските реконструкции.'},
+ {t:'20 август, сутрин',h:'Строяването',
+  p:'Фока извежда армията от укрепения лагер и я строява по устава на Лъв VI: първа линия с конница по крилата и тежка пехота в центъра, втора линия зад нея, тагмите в общ резерв при главнокомандващия. Стрелците заемат място пред строя. Фронтът е обърнат на север и вероятно е дълъг над 4 км. Срещу тях, на височините, българите стоят с лице на юг. Крилата им са силни, центърът нарочно е по-слаб. Симеон и тежката конница не се виждат: те стоят зад хълма Биберна, до днешното Каблешково.',
+  w:'Слабият център кани удар. Силните крила гарантират, че няма да бъдат обходени. Скритият резерв означава, че ромеите изчисляват силата на българите погрешно и строят плана си върху непълна картина.',
+  k:'Онова, което противникът не вижда, е най-силното ти оръжие.',
+  s:'Силните крила, слабият център и скритата конница са от съвременните реконструкции (Уикипедия, българската историография). Хълмът Биберна е от българските разкази. Изворите не дават точен боен ред.'},
+ {t:'20 август, сутрин',h:'Престрелката',
+  p:'Битките от епохата обикновено започват с обстрел. Българските конни стрелци излизат пред линията, изпращат стрели и се връщат, без да влизат в ръкопашен бой. Ромейските стрелци отговарят. Уставът на Лъв VI иска всеки млад войник да умее да стреля, а колчанът да носи 30–40 стрели.',
+  w:'Българите искат ромеите да атакуват първи, нагоре по склона. Конните стрелци дразнят, без да рискуват, и показват на противника една армия, която изглежда по-слаба, отколкото е.',
+  k:'Принуди врага да направи първия ход, когато вече си готов за него.',
+  s:'Реконструкция по обичайната практика от наръчниците. Изворите не описват престрелката при Ахелой.'},
+ {t:'20 август, предиобед',h:'Ромейската атака',
+  p:'Фока атакува мощно. Конницата удря българската пехота в центъра, а лявото ромейско крило напредва на запад, за да заобиколи българското дясно крило. Целта е да се отреже Симеон от старопланинските проходи и да се притисне армията му към морето. Българските конни стрелци се прибират зад линията.',
+  w:'Фока вижда слаб център и прави логичния ход: пробив там, обход по фланга. Именно това Симеон очаква. Българското дясно крило е най-силно точно там, където ромеите искат да заобиколят.',
+  k:'Очевидната слабост на противника може да е стръв.',
+  s:'Ударът срещу центъра и планът за обход на българското дясно крило са от съвременните разкази, основани на ромейските хроники. Някои български автори описват главния удар по другото крило.'},
+ {t:'20 август, обед',h:'Центърът се огъва',
+  p:'Българите отстъпват бавно, крачка по крачка. Боят е тежък и скъп за двете страни. Фока решава, че победата е близо, и вкарва в боя втората линия, а после и част от резервите. Ромейският строй се изтегля напред по склона.',
+  w:'В момента, в който Фока вкарва резервите си, губи способността да реагира на изненада. Цялата му армия е ангажирана в една посока. Симеон все още държи своя резерв недокоснат.',
+  k:'Битката печели този, който пръв задържи последния си резерв, а не този, който пръв го изразходва.',
+  s:'Бавното отстъпление е от реконструкциите в Уикипедия. Вкарването на ромейските резерви е от българските разкази.'},
+ {t:'20 август, ранен следобед',h:'Височините са изгубени',
+  p:'Българите губят височините южно от реката и отстъпват бързо на север, отвъд Ахелой. Ромеите ликуват и се втурват след тях. От мястото на ромейския войник изглежда, че битката е спечелена.',
+  w:'Тук е най-големият спор за битката. Лъв Дякон пише, че ромеите са на път да победят, а Симеон едва не е разбит. Българската традиция вижда управляемо, престорено отстъпление. Вероятно истината е по средата: реалният натиск е голям, но българите отстъпват, без да се разпаднат, а Симеон превръща отстъплението във възможност.',
+  k:'Отстъпление, което не губи ред, не е поражение. То е маневра.',
+  s:'Загубата на височините и бързото отстъпление са от изворите. Дали отстъплението е нарочно, е спорно.'},
+ {t:'20 август, следобед',h:'Преследването разкъсва строя',
+  p:'Ромеите преследват ожесточено. Пресичат реката с тинести брегове, в разгара на августовската жега, и редовете им се разпадат. Отрядите се разпръскват, някои се отклоняват към водата, други към плячката, връзката между командири и войници отслабва.',
+  w:'Уставът на Лъв VI изрично забранява безредно преследване на степни армии, защото те обръщат конете и удрят. Но армия от десетки хиляди души, която вижда врага да бяга, трудно се задържа. Реката и жегата довършват онова, което ентусиазмът започва.',
+  k:'Победата се губи най-лесно в момента, в който изглежда сигурна.',
+  s:'Разпадането на строя при преследването е от изворите. Жегата и жаждата са разумно предположение (20 август), не изрично сведение.'},
+ {t:'20 август, следобед',h:'Конят без ездач',
+  p:'Според Скилица Лъв Фока слиза при един извор, за да се измие или да пие вода. Конят му се изплъзва и препуска без ездач през редиците. Войниците виждат коня на главнокомандващия празен и тръгва слух, че Фока е убит. Слухът се разпространява по-бързо от всяка заповед. Междувременно Симеон забелязва безредието и спира отстъплението на българите.',
+  w:'В средновековната армия командирът е видимата опора на целия строй. Липсата му означава, че никой не знае кой командва, кой ще плати и дали не е време всеки да спасява себе си. Лъв Дякон дава друго обяснение: Фока научава, че Роман Лакапин е отплавал към Константинопол, за да вземе властта, и обръща армията, за да стигне пръв там.',
+  k:'Морал се губи от слух много по-бързо, отколкото от загуби.',
+  s:'Скилица (конят, слухът). Лъв Дякон, История VII, 7 (разривът в ромейския лагер). Двата разказа не се изключват напълно.'},
+ {t:'20 август, следобед',h:'Ударът от хълмовете',
+  p:'Симеон лично повежда тежката конница иззад хълмовете. Ударът пада в левия фланг и в тила на ромейското ляво крило, докато то е разпръснато и обърнато с гръб. Българското дясно крило се присъединява. Тежките конници удрят с копия, после с саби и боздугани.',
+  w:'Моментът е идеален: ромеите са разкъсани, резервите им са изразходвани, главнокомандващият им се смята за мъртъв. Ударът идва от посока, откъдето никой не очаква враг, и отрязва пътя на юг към лагера и Анхиало.',
+  k:'Резервът решава битката само ако удари в точния миг и в точното място.',
+  s:'Ударът на тежката конница иззад хълмовете в левия ромейски фланг е в съвременните реконструкции. Сведенията за пряката роля на Симеон са общоприети.'},
+ {t:'20 август, късен следобед',h:'Общата контраатака',
+  p:'Цялата българска линия се обръща и минава в атака. Лявото ромейско крило рухва и паниката тръгва по фронта като пожар. Тези, които се опитват да устоят на конницата, са нападнати от пехотата. Симеон се бие лично и в разгара на боя конят му е убит под него.',
+  w:'Армия, която е разпръсната, без командир и нападната едновременно отпред и отстрани, не може да възстанови строя. Обкръжението от юг и запад не оставя друг изход освен реката и морето.',
+  k:'Ударът по фланга обръща битката, но общата атака я довършва.',
+  s:'Разпадането под удара на конницата и пехотата е от изворите. Убитият кон на Симеон е от късни разкази. Белият цвят на коня е по-скоро предание.'},
+ {t:'20 август, вечер',h:'Разгромът',
+  p:'Ромеите бягат към морето, към устието и тинестите брегове на Ахелой, където мнозина се давят или са стъпкани. Българите преследват в дълбочина, за да не позволят прегрупиране. Загиват висшите командири Константин Липс и Йоан Грапсон и много други архонти. Лъв Фока пробива на север и се спасява в Месемврия, откъдето отплава с кораб.',
+  w:'Пътят на юг към лагера е отрязан от резерва на Симеон. Остават само морето и реката. Затова загубите са толкова огромни: разбитата армия няма накъде да се изтегли организирано.',
+  k:'Преследването превръща поражението в унищожение.',
+  s:'Продължителят на Теофан (имената на загиналите командири), Скилица и Логотета (бягството на Фока). Цифри за загубите няма. Твърденията за 60 000 или 70 000 убити са преувеличени.'},
+ {t:'след битката',h:'Полето на костите',
+  p:'Ромейската полева армия почти престава да съществува. Десетилетия по-късно историкът Лъв Дякон минава оттук и пише, че край Анхиало все още се виждат купища кости на позорно избитата при бягство ромейска войска. Българите продължават на юг. Няколко седмици по-късно, при Катасирти край Константинопол, Симеон разбива и последните войски, които Фока успява да събере.',
+  w:'Без полева армия Византия не може да спре българите на сушата. Отбраната ѝ остават стените на Константинопол и флотът, който е при Дунав. Затова през следващото десетилетие Симеон диктува хода на войната.',
+  k:'Една битка може да промени баланса на силите за цяло поколение.',
+  s:'Лъв Дякон (костите). Продължителят на Теофан и Скилица (Катасирти).'}
+];
+
+/* ---------- render units ---------- */
+const g=$('units'),mvG=$('mv'),fx=$('fx'),fx2=$('fx2');
+const W=76,H=22;
+const el={};let cur=U.map(u=>({x:P[u.id][0][0],y:P[u.id][0][1],st:P[u.id][0][2]}));
+function sym(k){
+ if(k==='c')return `<path d="M${-W/2} ${H/2}L${W/2} ${-H/2}" stroke="#fff" stroke-width="2"/>`;
+ if(k==='i')return `<path d="M${-W/2} ${-H/2}L${W/2} ${H/2}M${-W/2} ${H/2}L${W/2} ${-H/2}" stroke="#fff" stroke-width="1.6"/>`;
+ return `<path d="M-14 6Q0 -14 14 6M0 9V-9M-4 -5L0 -10L4 -5" stroke="#fff" stroke-width="2" fill="none"/>`;
+}
+U.forEach((u,i)=>{
+ const e=document.createElementNS(NS,'g');
+ e.setAttribute('class','u');e.setAttribute('tabindex','0');e.setAttribute('role','button');e.setAttribute('aria-label',u.full);
+ const fill=u.s==='b'?'#c0392b':'#5d3f9e', stroke=u.s==='b'?'#ffd7cf':'#e2b54f';
+ e.innerHTML=`<rect x="-52" y="-26" width="104" height="66" fill="transparent"/><g class="body"><rect class="b" x="${-W/2}" y="${-H/2}" width="${W}" height="${H}" rx="2" fill="${fill}" stroke="${stroke}" stroke-width="2"/>${sym(u.k)}<path class="face" d="" fill="${stroke}"/></g><text y="28" text-anchor="middle">${u.n}</text>`;
+ e.addEventListener('click',()=>showInfo(i));
+ e.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();showInfo(i)}});
+ g.appendChild(e);el[u.id]=e;
+});
+function draw(t){
+ U.forEach((u,i)=>{
+  const c=cur[i],e=el[u.id];
+  let jx=0,jy=0,rot=0;
+  if(!RM&&(c.st===2||c.st===3)){const a=t/400+i*1.7;jx=Math.sin(a)*(c.st===3?4:2.5);jy=Math.cos(a*1.3)*(c.st===3?3:1.5);rot=Math.sin(a*.7)*(c.st===3?14:7)}
+  e.setAttribute('transform',`translate(${(c.x+jx).toFixed(1)} ${(c.y+jy).toFixed(1)})`);
+  const b=e.querySelector('.body');b.setAttribute('transform',`rotate(${rot.toFixed(1)})`);
+  const op=c.st===1?.42:c.st===3?.7:c.st===4?.1:1;e.style.opacity=op;
+  const r=e.querySelector('rect.b');r.setAttribute('stroke-dasharray',c.st===1?'5 4':c.st>=2?'3 3':'none');
+  // facing: byz north (-y), bul south (+y); rout flips
+  let up=u.s==='z';if(c.st>=3)up=!up;
+  e.querySelector('.face').setAttribute('d',up?`M-7 ${-H/2}L0 ${-H/2-9}L7 ${-H/2}Z`:`M-7 ${H/2}L0 ${H/2+9}L7 ${H/2}Z`);
+  e.querySelector('text').style.display=c.st===4?'none':'';
+ });
+}
+
+/* ---------- phase change ---------- */
+let ph=0,anim=null,playT=null;
+const ease=x=>x<.5?2*x*x:1-(-2*x+2)**2/2;
+function go(n,instant){
+ n=Math.max(0,Math.min(PH.length-1,n));
+ const prev=ph;ph=n;
+ const from=cur.map(c=>({...c})),to=U.map(u=>{const p=P[u.id][n];return{x:p[0],y:p[1],st:p[2]}});
+ // movement arrows
+ mvG.innerHTML=to.map((t,i)=>{const f=from[i];const d=Math.hypot(t.x-f.x,t.y-f.y);if(instant||d<18||Math.abs(n-prev)!==1||t.st===1)return'';const col=U[i].s==='b'?'#ff7b6b':'#c5aefc';return`<line class="mv" x1="${f.x}" y1="${f.y}" x2="${t.x}" y2="${t.y}" stroke="${col}" stroke-width="2.5" opacity=".75" marker-end="url(#ah)"/>`}).join('');
+ // statuses switch at mid
+ const dur=instant||RM?0:1500,start=performance.now();
+ anim={from,to,start,dur};
+ setFx(n);
+ const q=PH[n];
+ $('pn').textContent=`Фаза ${n+1} от ${PH.length}`;$('pt').textContent=q.t;$('ph').textContent=q.h;$('pp').textContent=q.p;$('pw').textContent=' '+q.w;$('pk').textContent=' '+q.k;$('ps').textContent=' '+q.s;
+ $('rng').value=n;
+ $('cb').style.width=COH[n][0]+'%';$('cz').style.width=COH[n][1]+'%';$('cbn').textContent=COH[n][0]+'%';$('czn').textContent=COH[n][1]+'%';
+ [...$('rail').children].forEach((b,i)=>b.setAttribute('aria-current',i===n));
+ const cb=$('rail').children[n];if(cb&&!instant)cb.scrollIntoView({block:'nearest',inline:'nearest',behavior:RM?'auto':'smooth'});
+}
+function loop(t){
+ if(anim){
+  const k=anim.dur?Math.min(1,(t-anim.start)/anim.dur):1,e=ease(k);
+  cur=anim.from.map((f,i)=>{const o=anim.to[i];return{x:f.x+(o.x-f.x)*e,y:f.y+(o.y-f.y)*e,st:k<.5?(f.st===1&&o.st!==1?0:f.st):o.st}});
+  if(k>=1){cur=anim.to.map(o=>({...o}));anim=null}
+ }
+ draw(t);requestAnimationFrame(loop);
+}
+
+/* ---------- effects ---------- */
+function arrows(x1,y1,x2,y2,col,n){let s='';for(let i=0;i<n;i++){const dx=(i-(n-1)/2)*26;s+=`<line class="arw" x1="${x1+dx}" y1="${y1}" x2="${x2+dx}" y2="${y2}" stroke="${col}" stroke-width="2" style="animation-delay:${(i*.13).toFixed(2)}s"/>`}return s}
+function bigArrow(d,col,label,lx,ly){return`<path d="${d}" fill="none" stroke="${col}" stroke-width="9" stroke-linecap="round" opacity=".55" marker-end="url(#ah)"/>`+(label?`<text class="lbl town" x="${lx}" y="${ly}" style="fill:${col}">${label}</text>`:'')}
+function setFx(n){
+ let a='',b='';
+ if(n===0){a+=bigArrow('M870 640C840 640 820 620 800 606','#c5aefc','',0,0);
+  b+=`<text class="lbl" x="190" y="408" text-anchor="middle" style="fill:#ffb3a8">скрит резерв?</text>`}
+ if(n===1){b+=`<text class="lbl" x="190" y="408" text-anchor="middle" style="fill:#ffb3a8">Симеон: скрит резерв</text>`}
+ if(n===2){a+=arrows(560,438,560,478,'#ffb3a8',4)+arrows(560,478,560,448,'#d9c9ff',4)}
+ if(n===3){a+=arrows(470,385,560,438,'#ffb3a8',3)+bigArrow('M360 512C330 480 320 440 330 420','#c5aefc','обход към проходите',230,520)}
+ if(n===5){a+=bigArrow('M560 330C560 300 560 270 560 240','#ff7b6b','',0,0)}
+ if(n===6){b+=`<text class="lbl" x="600" y="262" text-anchor="middle" style="fill:#d9c9ff">строят се разпада при реката</text>`}
+ if(n===7){b+=`<circle cx="640" cy="470" r="6" fill="#7fc8ff"/><text class="lbl" x="652" y="490">изворът</text>`;
+  b+=`<circle class="ring" cx="600" cy="442" r="6" fill="none" stroke="#e2b54f" stroke-width="3"/><circle class="ring" cx="600" cy="442" r="6" fill="none" stroke="#e2b54f" stroke-width="3" style="animation-delay:.7s"/><circle class="ring" cx="600" cy="442" r="6" fill="none" stroke="#e2b54f" stroke-width="3" style="animation-delay:1.4s"/>`;
+  b+=`<g id="horse"><path d="M-16 0Q-14 -8 -4 -8H8L13 -16L16 -15L14 -6Q15 -2 12 0L13 10H10L8 2H-6L-9 10H-12L-11 2Q-17 3 -19 8L-20 6Q-18 0 -16 0Z" fill="#e8dcc0" stroke="#3b2a1a" stroke-width="1"/><path d="M-6 -8L-2 -12L4 -8" fill="#8a2a1e"/></g><text class="lbl town" x="620" y="420" text-anchor="middle" style="fill:#e2b54f">„Фока е убит!“</text>`}
+ if(n===8){a+=bigArrow('M200 420C240 400 270 380 340 350','#ff5a45','удар иззад хълмовете',150,325)}
+ if(n===9){a+=bigArrow('M430 230C440 260 450 280 460 300','#ff5a45','',0,0)+bigArrow('M560 220V270','#ff5a45','',0,0)+bigArrow('M740 220V262','#ff5a45','',0,0)}
+ if(n===10){a+=bigArrow('M700 330C750 330 790 335 830 336','#c5aefc','бягство към морето',640,385)+bigArrow('M650 420C720 300 790 220 860 110','#c5aefc','Фока към Месемврия',650,150)+bigArrow('M450 440C500 440 540 436 580 430','#ff5a45','пътят на юг е отрязан',360,470)}
+ if(n===11){b+=`<text class="lbl town" x="640" y="350" text-anchor="middle" style="fill:#e8dcc0">полето на костите</text>`}
+ fx.innerHTML=a;fx2.innerHTML=b;
+ const h=document.getElementById('horse');
+ if(h){if(RM){h.setAttribute('transform','translate(690 360)')}else{const st=performance.now();(function run(t){if(!document.getElementById('horse'))return;const k=((t-st)%3200)/3200;const x=640+k*120,y=470-k*150;h.setAttribute('transform',`translate(${x} ${y}) scale(-1 1)`);requestAnimationFrame(run)})(st)}}
+}
+
+/* ---------- info ---------- */
+function showInfo(i){
+ const u=U[i];
+ document.querySelectorAll('.u').forEach(e=>e.classList.remove('sel'));el[u.id].classList.add('sel');
+ const col=u.s==='b'?'var(--bul)':'var(--byz)';
+ const kind={c:'Конница',i:'Пехота',a:'Стрелци'}[u.k];
+ $('info').innerHTML=`<span class="tag" style="background:${col};color:#fff">${u.s==='b'?'Българи':'Ромеи'} · ${kind}</span><h3></h3><dl><dt>Командир</dt><dd></dd><dt>Състав</dt><dd></dd><dt>Въоръжение</dt><dd></dd><dt>Роля в боя</dt><dd></dd></dl><p class="note" style="margin:8px 0 0">Съставът на отделните отряди е реконструкция.</p>`;
+ $('info').querySelector('h3').textContent=u.full;
+ const dd=$('info').querySelectorAll('dd');[u.cmd,u.comp,u.arms,u.role].forEach((v,j)=>dd[j].textContent=v);
+ if(matchMedia('(max-width:979px)').matches)$('info').scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'});
+}
+
+/* ---------- controls ---------- */
+$('rail').innerHTML=PH.map((q,i)=>`<button data-i="${i}">${i+1}. ${q.h}</button>`).join('');
+$('rail').addEventListener('click',e=>{const b=e.target.closest('button');if(b){stop();go(+b.dataset.i)}});
+function stop(){clearInterval(playT);playT=null;$('play').textContent='▶ Пусни'}
+$('prev').onclick=()=>{stop();go(ph-1)};
+$('next').onclick=()=>{stop();go(ph+1)};
+$('rng').oninput=e=>{stop();go(+e.target.value)};
+$('play').onclick=()=>{
+ if(playT){stop();return}
+ if(ph>=PH.length-1)go(0,true);
+ $('play').textContent='❚❚ Пауза';
+ playT=setInterval(()=>{if(ph>=PH.length-1){stop();return}go(ph+1)},7000);
+};
+document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea'))return;if(e.key==='ArrowRight'){stop();go(ph+1)}if(e.key==='ArrowLeft'){stop();go(ph-1)}});
+go(0,true);requestAnimationFrame(loop);
+
+/* ---------- terrain ---------- */
+const TER=[
+ ['Хълмовете на запад','Склоновете на Айтоските възвишения и връх Биберна, до днешното Каблешково, скриват българския резерв от погледа на ромеите. Без тях засадата е невъзможна.'],
+ ['Височините южно от реката','Ниско било между Анхиало и Ахелой. Тук стои първоначалната българска линия. Атакуващите ромеи трябва да се изкачват, а защитниците имат преглед над цялото поле.'],
+ ['Река Ахелой','Малка река, но с тинести и мочурливи брегове близо до устието. При бягството тя се превръща в капан, а при преследването разкъсва строя на ромеите.'],
+ ['Морето на изток','Ромеите разчитат на него като защитен фланг. Накрая то им пречи: притиснати между българите и брега, те нямат накъде да се изтеглят.'],
+ ['Крайморският път','Древният път по брега (Via Pontica) свързва Константинопол с Месемврия и Дунав. Ромеите вървят по него, а Симеон знае точно откъде ще дойдат.'],
+ ['Анхиало и Месемврия','Двете пристанищни крепости. Анхиало (дн. Поморие) е ромейската база с лагера. Месемврия (дн. Несебър), на около 10 км северно от реката, е единственото спасение за Лъв Фока.']
+];
+$('terrain').innerHTML=TER.map(t=>`<div class="pane"><h3>${t[0]}</h3><p style="margin:0">${t[1]}</p></div>`).join('');
+
+/* ---------- figures ---------- */
+function fig(o){
+ const sk='#d8a982';
+ const pat=o.armor==='lam'?'lam'+o.id:o.armor==='mail'?'mail'+o.id:o.armor==='pad'?'pad'+o.id:'';
+ let defs=`<defs><pattern id="lam${o.id}" width="7" height="9" patternUnits="userSpaceOnUse"><rect width="7" height="9" fill="#8c8f94"/><rect x=".6" y=".6" width="5.8" height="7.8" rx="1.5" fill="#b7bbc1" stroke="#5c6066" stroke-width=".8"/></pattern><pattern id="mail${o.id}" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#6f747a"/><circle cx="2.5" cy="2.5" r="1.8" fill="none" stroke="#c4c8cd" stroke-width=".9"/></pattern><pattern id="pad${o.id}" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="${o.pad||'#c9b48a'}"/><path d="M4 0V8" stroke="rgba(0,0,0,.25)" stroke-width="1.4"/></pattern></defs>`;
+ let s='';
+ // weapon behind (spear)
+ if(o.wpn==='spear')s+=`<path d="M122 20V250" stroke="#7a5a35" stroke-width="4"/><path d="M122 4L128 22H116Z" fill="#c9ccd1"/>`+(o.pennon?`<path d="M124 26L150 32L124 40Z" fill="${o.pennon}"/>`:'');
+ // legs
+ s+=`<rect x="62" y="170" width="15" height="62" fill="${o.trou}"/><rect x="83" y="170" width="15" height="62" fill="${o.trou}"/>`;
+ s+=`<path d="M58 222H79V246H52Q52 236 58 232Z M81 222H102V232Q108 236 108 246H81Z" fill="${o.boot}"/>`;
+ // coat
+ s+=`<path d="M56 92H104L114 ${o.coatLen}H46Z" fill="${o.coat}"/>`;
+ if(o.trim)s+=`<path d="M80 92V${o.coatLen}M46 ${o.coatLen}H114" stroke="${o.trim}" stroke-width="4"/>`;
+ // armor
+ if(pat)s+=`<path d="M56 92H104L108 ${o.armor==='lam'?168:150}H52Z" fill="url(#${pat})" stroke="#2a2d31" stroke-width="1"/>`;
+ // arms
+ s+=`<path d="M56 96L40 150L48 154L62 108Z" fill="${pat?'url(#'+pat+')':o.coat}"/><path d="M104 96L120 146L112 150L98 108Z" fill="${pat?'url(#'+pat+')':o.coat}"/>`;
+ s+=`<circle cx="44" cy="154" r="6" fill="${sk}"/><circle cx="118" cy="150" r="6" fill="${sk}"/>`;
+ // belt
+ s+=`<rect x="52" y="${o.armor==='lam'?140:136}" width="56" height="7" fill="#3b2a1a"/>`;
+ if(o.applique)for(let i=0;i<6;i++)s+=`<rect x="${55+i*9}" y="${o.armor==='lam'?141:137}" width="5" height="5" fill="#e2b54f"/>`;
+ // neck/head
+ s+=`<rect x="74" y="78" width="12" height="16" fill="${sk}"/><circle cx="80" cy="66" r="15" fill="${sk}"/>`;
+ if(o.beard)s+=`<path d="M67 70Q80 92 93 70Q88 80 80 80Q72 80 67 70Z" fill="#4a3424"/>`;
+ // helmet
+ if(o.helm==='cone')s+=`<path d="M63 62Q66 30 80 22Q94 30 97 62Z" fill="#9aa0a6" stroke="#4c5156"/><path d="M80 22V14" stroke="#9aa0a6" stroke-width="3"/><path d="M63 60Q62 84 72 88H88Q98 84 97 60Q96 74 88 76H72Q64 74 63 60Z" fill="url(#mail${o.id})"/>`;
+ if(o.helm==='kassis')s+=`<path d="M64 62Q64 38 80 34Q96 38 96 62Z" fill="#a7a08f" stroke="#4c5156"/><path d="M64 60V84H70V64M96 60V84H90V64" fill="url(#mail${o.id})"/><path d="M80 34V26" stroke="#a7a08f" stroke-width="3"/><path d="M80 26Q92 20 98 30" stroke="${o.plume||'#c0392b'}" stroke-width="4" fill="none"/>`;
+ if(o.helm==='cap')s+=`<path d="M64 60Q66 38 80 36Q94 38 96 60Z" fill="${o.capc||'#6b3d2a'}"/><path d="M62 60H98V66H62Z" fill="#cdb89a"/>`;
+ if(o.helm==='simple')s+=`<path d="M65 60Q66 40 80 34Q94 40 95 60Z" fill="#8e9398" stroke="#4c5156"/><path d="M78 58H82V72H78Z" fill="#8e9398"/>`;
+ if(o.helm==='hood')s+=`<path d="M62 64Q62 40 80 38Q98 40 98 64L96 80H64Z" fill="${o.capc||'#7a6a4c'}" opacity=".95"/><circle cx="80" cy="66" r="12" fill="${sk}"/>`;
+ // shield
+ if(o.sh==='round')s+=`<circle cx="42" cy="140" r="${o.shr||26}" fill="${o.shc}" stroke="#3b2a1a" stroke-width="3"/><circle cx="42" cy="140" r="6" fill="#9aa0a6"/>`;
+ if(o.sh==='oval')s+=`<ellipse cx="40" cy="146" rx="28" ry="46" fill="${o.shc}" stroke="#e2b54f" stroke-width="3"/><path d="M40 108V184M22 146H58" stroke="#e2b54f" stroke-width="3"/>`;
+ // other weapons
+ if(o.wpn==='bow')s+=`<path d="M120 96Q138 100 132 128Q128 150 132 172Q138 200 120 204" fill="none" stroke="#6b4a2a" stroke-width="4"/><path d="M120 96V204" stroke="#ddd" stroke-width="1"/>`;
+ if(o.side2==='sabre')s+=`<path d="M106 148Q118 190 112 224" stroke="#c9ccd1" stroke-width="4" fill="none"/><path d="M102 146H112" stroke="#e2b54f" stroke-width="3"/>`;
+ if(o.side2==='sword')s+=`<path d="M104 150V224" stroke="#c9ccd1" stroke-width="5"/><path d="M98 150H110" stroke="#e2b54f" stroke-width="3"/>`;
+ if(o.quiver)s+=`<rect x="44" y="150" width="12" height="52" rx="3" fill="#5a3a22" transform="rotate(-12 50 176)"/><path d="M42 150l2-10M47 150l2-11M52 150l1-10" stroke="#eee" stroke-width="1.5"/>`;
+ if(o.axe)s+=`<path d="M112 120L118 220" stroke="#7a5a35" stroke-width="4"/><path d="M110 118Q126 112 128 128L114 128Z" fill="#9aa0a6"/>`;
+ return `<svg viewBox="0 0 160 260" aria-hidden="true">${defs}${s}</svg>`;
+}
+const FIGS=[
+ {s:'b',o:{id:1,helm:'cone',armor:'lam',coat:'#7c1f1a',coatLen:200,trim:'#e2b54f',trou:'#3b3326',boot:'#2b1d12',applique:1,sh:'round',shc:'#8a2a1e',wpn:'spear',pennon:'#c0392b',side2:'sabre',beard:1},
+  h:'Тежък конник (болярин, багатур)',r:'Ядрото на армията и резервът на Симеон',
+  d:[['Шлем','Конусовиден, сглобен от сегменти, с бармица от плетена ризница за шията и лицето.'],['Броня','Ламелна: стотици железни пластинки, свързани с кожени ремъци. Под нея подплатена дреха, понякога ризница.'],['Облекло','Кафтан с прехлупване, широки панталони, меки кожени ботуши за езда.'],['Колан','С позлатени или сребърни накладки, по които се познава чинът.'],['Оръжие','Дълго копие с флюгер, саба или права сабя (т.нар. българо-византийски тип), боздуган, лък, кръгъл щит, аркан.']]},
+ {s:'z',o:{id:2,helm:'kassis',armor:'lam',coat:'#4b2f80',coatLen:196,trim:'#e2b54f',trou:'#2c2a3a',boot:'#3a2412',sh:'round',shr:22,shc:'#4b2f80',wpn:'spear',pennon:'#e2b54f',side2:'sword',plume:'#e2b54f'},
+  h:'Конник от тагмите (кавалариос)',r:'Гвардейска тежка конница на Лъв Фока',
+  d:[['Шлем','Заоблен железен шлем с бармица и често с пискюл или флюгер в цвета на полка.'],['Броня','Клибанион: ламелна броня до кръста, понякога с поли и наръкавници. Отгоре може да се носи епилорикион, подплатена връхна дреха.'],['Облекло','Туника в цвета на тагмата, ботуши, наметало. Уставът препоръчва еднакви цветове на знамената и украсите в един отряд.'],['Оръжие','Контарион (дълго копие), спатион (прав меч), често и лък, железен боздуган, кръгъл щит.']]},
+ {s:'b',o:{id:3,helm:'cap',capc:'#4d3a28',armor:'',coat:'#28506e',coatLen:196,trim:'#d0b07a',trou:'#5a4a33',boot:'#2b1d12',applique:1,wpn:'bow',side2:'sabre',quiver:1},
+  h:'Конен стрелец',r:'Лекият екран пред българския строй',
+  d:[['Глава','Кожена или филцова шапка с кожена периферия, понякога лек шлем.'],['Облекло','Кафтан, препасан с колан, широки панталони, ботуши. Почти без броня, за да е бърз.'],['Лък','Сложносъставен рефлексен лък от дърво, рог и сухожилие, в калъф на седлото.'],['Колчан','На десния хълбок, със стрели с железни върхове.'],['Тактика','Стреля в движение, дори назад при престорено отстъпление.']]},
+ {s:'z',o:{id:4,helm:'simple',armor:'pad',pad:'#c9b48a',coat:'#7a5a3a',coatLen:190,trou:'#4a3a2a',boot:'#3a2412',sh:'oval',shc:'#5d3f9e',wpn:'spear',side2:'sword'},
+  h:'Тежък пехотинец (скутат)',r:'Центърът на ромейската линия',
+  d:[['Шлем','Обикновен железен шлем, понякога с бармица.'],['Броня','Кавадион: дебело подплатена дреха от лен или вълна. По-добре въоръжените носят и ризница (лорикион).'],['Щит','Голям скутарион, кръгъл или овален, боядисан в цвета на отряда. Оттам идва името „скутат“.'],['Оръжие','Копие, прав меч, понякога брадва.'],['Строй','Сгъстена стена от щитове, способна да спре конница, ако не се разпадне.']]},
+ {s:'b',o:{id:5,helm:'simple',armor:'',coat:'#8a7a5a',coatLen:180,trou:'#6b5a40',boot:'#4a3424',sh:'round',shc:'#6b4a2a',wpn:'spear',axe:1,beard:1},
+  h:'Славянски пехотинец',r:'Българският център',
+  d:[['Глава','Прост конусовиден шлем или шапка. Мнозина без защита за главата.'],['Облекло','Ленена риза и туника, панталони, увити крака и цървули или обуща.'],['Броня','Рядко. Защитата е предимно щитът.'],['Оръжие','Копие, брадва, лък, кръгъл дървен щит.'],['Роля','Да издържи на натиска и да отстъпи, без да се разпадне. Най-трудната задача в битката.']]},
+ {s:'z',o:{id:6,helm:'hood',capc:'#6a5a3a',armor:'pad',pad:'#b5a079',coat:'#5a4a30',coatLen:180,trou:'#3e3424',boot:'#3a2412',wpn:'bow',quiver:1,axe:0,side2:'sword'},
+  h:'Стрелец (псилос, токсот)',r:'Лека пехота на ромеите',
+  d:[['Глава','Качулка или филцова шапка.'],['Облекло','Подплатена дреха или само туника, за подвижност.'],['Оръжие','Лък, колчан с 30–40 стрели според „Тактиката“, малък щит, брадвичка или нож.'],['Роля','Престрелка пред строя и обстрел над главите на собствената пехота.']]}
+];
+$('figs').innerHTML=FIGS.map(f=>`<div class="pane fig ${f.s}">${fig(f.o)}<div><h3>${f.h}</h3><div class="role">${f.s==='b'?'Българи':'Ромеи'} · ${f.r}</div><dl>${f.d.map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('')}</dl></div></div>`).join('');
+
+/* ---------- concepts ---------- */
+const CON=[
+ ['Престорено отстъпление','Степна тактика, наследена от прабългарите: отстъпваш, без да губиш ред, докато преследвачът разкъса строя си, после се обръщаш. Ромейските наръчници я познават и предупреждават срещу нея.'],
+ ['Скритият резерв','Последната свежа сила, вкарана в решаващия момент. При Ахелой тежката конница на Симеон решава изхода на боя.'],
+ ['Двете линии','Ромейската армия се строява в първа и втора линия с общ резерв. Силна система, но когато всичко е вкарано напред, тя губи гъвкавостта си.'],
+ ['Командирът като знаме','В армия без радио и ясна верига на командване видимият пълководец е центърът на целия строй. Слухът за смъртта му може да разпадне армия за минути.'],
+ ['Преследване в дълбочина','Българите не спират на полето. Гонят разбитите, за да не могат да се прегрупират. Затова загубите на ромеите са толкова големи.'],
+ ['Дипломацията преди боя','Симеон печели половината битка преди 20 август: печенегите, маджарите и сърбите не идват. Ромеите губят планираните клещи.']
+];
+$('concepts').innerHTML=CON.map(c=>`<div class="pane"><h3>${c[0]}</h3><p style="margin:0">${c[1]}</p></div>`).join('');
+
+/* ---------- disputes ---------- */
+const DIS=[
+ ['Конят на Фока','Скилица разказва, че Фока слиза при извор, конят му избягва без ездач и войската решава, че е убит. Разказът е популярен, но може да е и начин поражението да се обясни с нещастна случайност, а не с умението на Симеон.'],
+ ['Версията на Лъв Дякон','Лъв Дякон пише, че Фока научава, че Роман Лакапин отплава към столицата да вземе властта, и обръща армията. Симеон отначало подозира клопка и се колебае. За автора истинският виновник е раздорът в ромейския лагер.'],
+ ['Нарочно ли отстъпват българите?','Ромейските автори описват истинско отстъпление под натиск. Българската традиция вижда предварително замислена маневра. Повечето историци смятат, че реалният натиск и подготвеният резерв вървят заедно.'],
+ ['Маджари и печенеги на страната на Симеон?','Единственият извор за това са „Чудесата на свети Георги“ от XI в., смятани за ненадеждни. Писмата на Николай Мистик и други съвременни данни им противоречат. Маджарите остават ромейски съюзници до 30-те години на X в.'],
+ ['Колко са били?','За ромеите: от около 30 000 по съвременни оценки до 62 000 по по-старата литература. За българите: числото не е известно, от около 15 000 до 60 000. Цифрите от 70 000 и повече убити са преувеличения.'],
+ ['Легенди без извор','Водосвет на бойните знамена преди битката и белият кон на Симеон се срещат в популярни текстове, но нямат надеждна опора в изворите. Хълмът Биберна като място на резерва е реконструкция на българската историография.']
+];
+$('disp').innerHTML=DIS.map(c=>`<div class="pane"><h3>${c[0]}</h3><p style="margin:0">${c[1]}</p></div>`).join('');
+
+/* ---------- timeline ---------- */
+const TL=[
+ ['894–896','Първа война със Симеон','Победата при Булгарофигон. Византия плаща годишен данък на България.'],
+ ['912–913','Данъкът е спрян','Император Александър отказва да плаща. Симеон стига до стените на Константинопол и е увенчан от патриарх Николай Мистик.'],
+ ['914','Одрин','Регентката Зоя отхвърля брачния съюз. Одрин отваря портите си пред Симеон.'],
+ ['20.08.917','Ахелой','Ромейската полева армия е унищожена. Симеон е господар на Балканите извън Константинопол и Пелопонес.'],
+ ['есен 917','Катасирти','Нощна атака край Константинопол разбива и последните войски на Лъв Фока.'],
+ ['918–920','Възходът на Лакапин','Роман Лакапин взема властта. Фока се бунтува, пленен е и ослепен.'],
+ ['921–922','Пеги и Константинопол','Нови български победи до самата столица.'],
+ ['927','Мирът','След смъртта на Симеон синът му Петър I сключва мир, жени се за внучката на Лакапин и получава признание на царската титла и патриаршия за българската църква. Следват около 40 години мир.']
+];
+$('tl').innerHTML=TL.map(r=>`<div class="r"><div class="y">${r[0]}</div><div><b>${r[1]}</b>${r[2]}</div></div>`).join('');
+}
+</script>
+</body>
+</html>
